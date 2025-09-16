@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Design version="3.3">
+  <Model name="Centro Medico San Rafael" type="Logical">
+    <Entities>
+      <Entity name="PACIENTE">
+        <Attribute name="RUT" type="VARCHAR2(12)" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(150)" mandatory="true"/>
+        <Attribute name="Sexo" type="CHAR(1)"/>
+        <Attribute name="Fecha_Nacimiento" type="DATE"/>
+        <Attribute name="Direccion" type="VARCHAR2(200)"/>
+        <Attribute name="Tipo_Usuario" type="VARCHAR2(20)"/>
+      </Entity>
+      <Entity name="REGION">
+        <Attribute name="ID_REGION" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(100)" mandatory="true"/>
+      </Entity>
+      <Entity name="COMUNA">
+        <Attribute name="ID_COMUNA" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(100)"/>
+        <Attribute name="ID_REGION" type="NUMBER" foreignKey="REGION.ID_REGION"/>
+      </Entity>
+      <Entity name="ESPECIALIDAD">
+        <Attribute name="ID_ESPECIALIDAD" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(100)"/>
+      </Entity>
+      <Entity name="AFP">
+        <Attribute name="ID_AFP" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(100)"/>
+      </Entity>
+      <Entity name="INSTITUCION_SALUD">
+        <Attribute name="ID_INSTITUCION" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(100)"/>
+        <Attribute name="Tipo" type="VARCHAR2(20)"/>
+      </Entity>
+      <Entity name="MEDICO">
+        <Attribute name="RUT" type="VARCHAR2(12)" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(150)"/>
+        <Attribute name="Fecha_Ingreso" type="DATE"/>
+        <Attribute name="ID_ESPECIALIDAD" type="NUMBER" foreignKey="ESPECIALIDAD.ID_ESPECIALIDAD"/>
+        <Attribute name="ID_AFP" type="NUMBER" foreignKey="AFP.ID_AFP"/>
+        <Attribute name="ID_INSTITUCION" type="NUMBER" foreignKey="INSTITUCION_SALUD.ID_INSTITUCION"/>
+        <Attribute name="RUT_SUPERVISOR" type="VARCHAR2(12)" foreignKey="MEDICO.RUT"/>
+      </Entity>
+      <Entity name="ATENCION_MEDICA">
+        <Attribute name="ID_ATENCION" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Fecha" type="DATE"/>
+        <Attribute name="Tipo_Atencion" type="VARCHAR2(20)"/>
+        <Attribute name="Diagnostico" type="VARCHAR2(200)"/>
+        <Attribute name="RUT_PACIENTE" type="VARCHAR2(12)" foreignKey="PACIENTE.RUT"/>
+        <Attribute name="RUT_MEDICO" type="VARCHAR2(12)" foreignKey="MEDICO.RUT"/>
+      </Entity>
+      <Entity name="PAGO_ATENCION">
+        <Attribute name="ID_PAGO" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Monto" type="NUMBER(10,2)"/>
+        <Attribute name="Tipo_Pago" type="VARCHAR2(20)"/>
+        <Attribute name="ID_ATENCION" type="NUMBER" foreignKey="ATENCION_MEDICA.ID_ATENCION"/>
+      </Entity>
+      <Entity name="EXAMEN_LAB">
+        <Attribute name="ID_EXAMEN" type="NUMBER" primaryKey="true"/>
+        <Attribute name="Nombre" type="VARCHAR2(100)"/>
+        <Attribute name="Tipo_Muestra" type="VARCHAR2(100)"/>
+        <Attribute name="Condiciones_Preparacion" type="VARCHAR2(200)"/>
+      </Entity>
+      <Entity name="SOLICITUD_EXAMEN">
+        <Attribute name="ID_SOLICITUD" type="NUMBER" primaryKey="true"/>
+        <Attribute name="ID_ATENCION" type="NUMBER" foreignKey="ATENCION_MEDICA.ID_ATENCION"/>
+        <Attribute name="ID_EXAMEN" type="NUMBER" foreignKey="EXAMEN_LAB.ID_EXAMEN"/>
+        <Attribute name="Resultado" type="VARCHAR2(200)"/>
+      </Entity>
+    </Entities>
+  </Model>
+</Design>

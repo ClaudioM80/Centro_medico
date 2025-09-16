@@ -1,0 +1,1 @@
+Simulación de recursos de Oracle Data Modeler para el proyecto Centro Médico San Rafael.
